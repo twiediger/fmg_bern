@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FMG Bern – Tauwäg-Chiuche</title>
+  <meta name="description" content="Freie Missionsgemeinde Bern – Tauwäg-Chiuche im Lorraine-Quartier. Eine Mehrgenerationengemeinde mit Jesus im Mittelpunkt." />
+
+  <!-- Favicons -->
+  <link href="https://www.fmg-bern.ch/img/favicon.png" rel="icon" />
+  <link href="https://www.fmg-bern.ch/img/apple-touch-icon.png" rel="apple-touch-icon" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       Design-Tokens
+       ========================================================= */
+    :root {
+      --color-bg: #FAFAF7;
+      --color-surface: #FFFFFF;
+      --color-text: #1A1A1A;
+      --color-text-muted: #5A5A5A;
+      --color-border: #E8E6E0;
+      --color-accent: #B7131A;      /* FMG-Originalrot */
+      --color-accent-dark: #8A0E14;
+      --color-accent-soft: #FBE9EA;
+      --color-deep: #2A3340;        /* tiefes Nachtblau */
+      --color-cream: #F2EDE3;
+
+      --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+
+      --shadow-sm: 0 2px 12px rgba(20, 20, 20, 0.04);
+      --shadow-md: 0 12px 40px rgba(20, 20, 20, 0.08);
+      --shadow-lg: 0 30px 80px rgba(20, 20, 20, 0.12);
+
+      --container: 1200px;
+      --transition: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* =========================================================
+       Reset & Basics
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--color-text);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; transition: color var(--transition); }
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      margin: 0 0 0.5em;
+    }
+    h1 { font-size: clamp(2.5rem, 6vw, 5.5rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+    h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+    h4 { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em; }
+    p  { margin: 0 0 1em; color: var(--color-text-muted); }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================
+       Header & Navigation
+       ========================================================= */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 22px 0;
+      background: rgba(250, 250, 247, 0);
+      backdrop-filter: blur(0px);
+      transition: background var(--transition), backdrop-filter var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    .site-header.scrolled {
+      background: rgba(250, 250, 247, 0.85);
+      backdrop-filter: blur(16px);
+      padding: 14px 0;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo img {
+      height: 48px;
+      width: auto;
+      transition: transform var(--transition);
+    }
+    .site-header.scrolled .logo img { height: 40px; }
+    .logo:hover img { transform: scale(1.05); }
+    .logo-text {
+      display: none;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    .nav-menu a {
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--color-text);
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-menu a:hover,
+    .nav-menu a.active { color: var(--color-accent); }
+    .nav-menu .external {
+      margin-left: 8px;
+      padding: 8px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-menu .external:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-soft);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      width: 44px; height: 44px;
+      cursor: pointer;
+      align-items: center; justify-content: center;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--color-text);
+      position: relative;
+      transition: var(--transition);
+    }
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: '';
+      position: absolute; left: 0;
+      width: 20px; height: 2px;
+      background: var(--color-text);
+      transition: var(--transition);
+    }
+    .nav-toggle span::before { top: -6px; }
+    .nav-toggle span::after  { top: 6px; }
+
+    @media (max-width: 960px) {
+      .nav-toggle { display: inline-flex; }
+      .nav-menu {
+        position: fixed;
+        inset: 70px 16px auto 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 16px;
+        background: var(--color-surface);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+      }
+      .nav-menu.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .nav-menu a { padding: 12px 14px; }
+    }
+
+    /* =========================================================
+       Hero
+       ========================================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 160px 0 100px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg,
+          rgba(250, 250, 247, 0.92) 0%,
+          rgba(250, 250, 247, 0.78) 30%,
+          rgba(250, 250, 247, 0.30) 55%,
+          rgba(250, 250, 247, 0.05) 100%),
+        url('fmg_bern_hero.png') center center / cover no-repeat;
+      animation: heroZoom 24s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      from { background-size: auto, 105% auto; }
+      to   { background-size: auto, 115% auto; }
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%; left: -20%;
+      width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(183, 19, 26, 0.10), transparent 70%);
+      border-radius: 50%;
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%; right: -10%;
+      width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(42, 51, 64, 0.06), transparent 70%);
+      border-radius: 50%;
+      animation: float 22s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(30px, -40px) scale(1.08); }
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: rise 0.9s 0.1s var(--transition) forwards;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero h1 {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: rise 1s 0.25s var(--transition) forwards;
+    }
+    .hero h1 span {
+      display: block;
+      color: var(--color-accent);
+      font-style: italic;
+    }
+    .hero-lead {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-top: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: rise 1s 0.45s var(--transition) forwards;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 40px;
+      padding: 18px 32px;
+      background: var(--color-accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(183, 19, 26, 0.45);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: rise 1s 0.65s var(--transition) forwards;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .hero-cta:hover {
+      background: var(--color-accent-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px rgba(183, 19, 26, 0.55);
+    }
+    .hero-cta .arrow {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: transform var(--transition);
+    }
+    .hero-cta:hover .arrow { transform: translateX(4px); }
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      animation: bob 2.5s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* =========================================================
+       Sections – allgemein
+       ========================================================= */
+    section.block {
+      padding: 120px 0;
+      position: relative;
+    }
+    .section-head { max-width: 760px; margin-bottom: 60px; }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+    .section-lead {
+      font-size: 1.15rem;
+      color: var(--color-text-muted);
+      max-width: 620px;
+    }
+
+    /* Reveal-on-scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* =========================================================
+       Aktuell – Froue-Zmorge Highlight
+       ========================================================= */
+    #aktuell { background: var(--color-bg); }
+    .feature-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-border);
+    }
+    .feature-card .image {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%),
+        url('https://www.fmg-bern.ch/aktuell/FZ26.png') center center / cover no-repeat,
+        linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+      transition: background-size var(--transition);
+    }
+    .feature-card .image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.10), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0,0,0,0.20), transparent 60%);
+      pointer-events: none;
+    }
+    .feature-card .image .badge {
+      position: absolute;
+      top: 40px; left: 40px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .feature-card .image .date-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.95);
+      color: var(--color-text);
+      padding: 20px 28px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+    .feature-card .image .date-card .day {
+      font-family: var(--font-serif);
+      font-size: 3.6rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--color-accent);
+    }
+    .feature-card .image .date-card .month {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .feature-card .body {
+      padding: 56px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .feature-card .body .small-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+    .feature-card .body h2 { margin-bottom: 12px; }
+    .feature-card .body .subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--color-text);
+      margin-bottom: 20px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 24px 0;
+      padding: 20px 0;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--color-text);
+    }
+    .meta-item .ico {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      align-self: flex-start;
+      margin-top: 24px;
+      padding: 14px 26px;
+      background: var(--color-text);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 999px;
+      transition: var(--transition);
+    }
+    .btn-primary:hover { background: var(--color-accent); transform: translateY(-2px); }
+    .btn-primary .arrow { transition: var(--transition); }
+    .btn-primary:hover .arrow { transform: translateX(4px); }
+
+    @media (max-width: 960px) {
+      .feature-card { grid-template-columns: 1fr; }
+      .feature-card .image { min-height: 320px; }
+      .feature-card .body { padding: 40px 28px; }
+    }
+
+    /* =========================================================
+       About
+       ========================================================= */
+    #about {
+      background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-cream) 100%);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background:
+        linear-gradient(180deg, rgba(20,25,32,0.35) 0%, rgba(20,25,32,0.85) 100%),
+        url('https://www.fmg-bern.ch/img/divider-bible.jpg') center center / cover no-repeat;
+    }
+    .about-visual .quote {
+      position: absolute;
+      inset: auto 40px 40px 40px;
+      color: #fff;
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      line-height: 1.4;
+      font-style: italic;
+      z-index: 1;
+    }
+    .about-visual .quote::before {
+      content: '"';
+      display: block;
+      font-size: 5rem;
+      line-height: 0.5;
+      color: #FFD9DB;
+      margin-bottom: 20px;
+    }
+    .about-visual .quote cite {
+      display: block;
+      margin-top: 18px;
+      font-size: 0.85rem;
+      font-style: normal;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+    .feature-list { margin-top: 40px; display: grid; gap: 24px; }
+    .feature-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      padding: 28px;
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+    .feature-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-accent);
+    }
+    .feature-item .icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .feature-item h4 { margin-bottom: 8px; font-size: 1.15rem; }
+    .feature-item p { margin: 0; font-size: 0.97rem; }
+
+    @media (max-width: 960px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { aspect-ratio: 16 / 11; }
+    }
+
+    /* =========================================================
+       Veranstaltungen
+       ========================================================= */
+    #veranstaltungen { background: var(--color-bg); }
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+    }
+    .calendar-wrap {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .calendar-wrap iframe {
+      border: 0;
+      width: 100%;
+      height: 720px;
+      display: block;
+    }
+    .calendar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-weight: 500;
+      color: var(--color-accent);
+      border-bottom: 1px solid var(--color-accent);
+      padding-bottom: 2px;
+    }
+    .calendar-link:hover { color: var(--color-text); border-color: var(--color-text); }
+    .events-list { display: grid; gap: 20px; }
+    .event-card {
+      padding: 28px 32px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--color-accent);
+      transition: var(--transition);
+    }
+    .event-card:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-sm);
+    }
+    .event-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .event-card p { margin: 0 0 6px; font-size: 0.97rem; }
+    .event-card .place {
+      font-size: 0.85rem;
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .events-grid { grid-template-columns: 1fr; gap: 40px; }
+      .calendar-wrap iframe { height: 560px; }
+    }
+
+    /* =========================================================
+       Predigten
+       ========================================================= */
+    #predigten {
+      background: var(--color-deep);
+      color: #fff;
+    }
+    #predigten h2, #predigten h3 { color: #fff; }
+    #predigten .section-lead { color: rgba(255,255,255,0.7); }
+    #predigten .section-eyebrow { color: #E8A39C; }
+    .sermon-wrap {
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .sermon-wrap iframe {
+      border: 0;
+      width: 100%;
+      height: 600px;
+      display: block;
+      background: #fff;
+    }
+
+    /* =========================================================
+       Team
+       ========================================================= */
+    #team { background: var(--color-bg); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .team-card {
+      text-align: center;
+      padding: 40px 32px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-accent);
+    }
+    .team-card .avatar {
+      width: 180px; height: 180px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--color-accent-soft), var(--color-cream));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .team-card .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    .team-card:hover .avatar {
+      transform: scale(1.05);
+      box-shadow: 0 14px 32px rgba(183, 19, 26, 0.25);
+    }
+    .team-card:hover .avatar img {
+      transform: scale(1.06);
+    }
+    .team-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .team-card .role {
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .team-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    /* =========================================================
+       Contact
+       ========================================================= */
+    #contact { background: var(--color-cream); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+    .info-card {
+      background: var(--color-surface);
+      padding: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card h3 { margin-bottom: 24px; font-family: var(--font-serif); font-size: 1.6rem; }
+    .info-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--color-border);
+    }
+    .info-row:first-of-type { border-top: 0; padding-top: 0; }
+    .info-row .ico {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 1.05rem;
+    }
+    .info-row strong { display: block; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 4px; font-weight: 600; }
+    .info-row .value { color: var(--color-text); line-height: 1.5; }
+    .map-wrap {
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      min-height: 400px;
+    }
+    .map-wrap iframe {
+      border: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      display: block;
+    }
+
+    .form-card {
+      background: var(--color-surface);
+      padding: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .form-card h3 { font-family: var(--font-serif); margin-bottom: 24px; }
+    .form-row { display: grid; gap: 20px; }
+    .form-row.two { grid-template-columns: 1fr 1fr; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--color-text);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      background: var(--color-surface);
+      box-shadow: 0 0 0 4px var(--color-accent-soft);
+    }
+    .form-group textarea { resize: vertical; min-height: 140px; }
+    .btn-submit {
+      margin-top: 16px;
+      padding: 16px 32px;
+      background: var(--color-accent);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+    }
+    .btn-submit:hover { background: var(--color-text); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    @media (max-width: 960px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 32px 24px; }
+      .form-row.two { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================
+       Footer
+       ========================================================= */
+    .site-footer {
+      background: var(--color-deep);
+      color: rgba(255,255,255,0.65);
+      padding: 60px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand h4 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .footer-grid h5 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .footer-grid ul {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .footer-grid a:hover { color: var(--color-accent); }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.88rem;
+    }
+    .footer-bar a:hover { color: var(--color-accent); }
+
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* =========================================================
+       Back-to-top
+       ========================================================= */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--color-text);
+      color: #fff;
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: var(--shadow-md);
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--color-accent); transform: translateY(-4px); }
+
+    /* Print */
+    @media print {
+      .site-header, .back-to-top, .hero-cta { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       Header
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" aria-label="FMG Bern">
+        <img src="https://www.fmg-bern.ch/img/logo-fmg.png" alt="FMG Bern – Tauwäg-Chiuche" />
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen"><span></span></button>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#aktuell">Aktuell</a></li>
+          <li><a href="#about">Wer wir sind</a></li>
+          <li><a href="#veranstaltungen">Programm</a></li>
+          <li><a href="#predigten">Predigten</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+          <li>
+            <a class="external" href="https://fmg.church.tools/" target="_blank" rel="noopener">
+              Church Tools ↗
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       Hero
+       ========================================================= -->
+  <section id="hero" class="hero">
+    <div class="container hero-inner">
+      <span class="hero-eyebrow">Freie Missionsgemeinde Bern</span>
+      <h1>
+        Herzlich Willkommen
+        <span>in der Tauwäg-Chiuche.</span>
+      </h1>
+      <p class="hero-lead">
+        Eine Mehrgenerationengemeinde im Lorraine-Quartier der Stadt Bern —
+        bunt zusammengewürfelt, innerlich verbunden durch den Glauben an Jesus Christus.
+      </p>
+      <a href="#frouezmorge" class="hero-cta">
+        Froue-Zmorge 2026
+        <span class="arrow">→</span>
+      </a>
+    </div>
+    <span class="scroll-hint">Scrollen</span>
+  </section>
+
+  <main>
+
+    <!-- =========================================================
+         Aktuell – Froue-Zmorge
+         ========================================================= -->
+    <section id="aktuell" class="block">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Aktuell</span>
+          <h2>Was bei uns gerade läuft</h2>
+          <p class="section-lead">Ein Blick auf den nächsten besonderen Anlass in der Tauwäg-Chiuche.</p>
+        </div>
+
+        <article id="frouezmorge" class="feature-card reveal">
+          <div class="image">
+            <span class="badge">Spezial-Anlass</span>
+            <div class="date-card">
+              <div class="day">21</div>
+              <div class="month">März 2026</div>
+            </div>
+          </div>
+
+          <div class="body">
+            <span class="small-tag">Froue-Zmorge</span>
+            <h2>Humor mittendrin</h2>
+            <div class="subtitle">Von der Kunst, sich zwischen Alltag und Herausforderungen zu freuen.</div>
+
+            <div class="meta-row">
+              <div class="meta-item">
+                <span class="ico">🕘</span>
+                <div>
+                  <strong style="display:block;font-size:0.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted);font-weight:600;">Zeit</strong>
+                  09:00 – 11:30 Uhr
+                </div>
+              </div>
+              <div class="meta-item">
+                <span class="ico">📍</span>
+                <div>
+                  <strong style="display:block;font-size:0.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted);font-weight:600;">Ort</strong>
+                  Talweg 2, 3013 Bern
+                </div>
+              </div>
+            </div>
+
+            <p>
+              Humor ist die Blume, die am Wegrand wächst. Sie verbreitet Hoffnung
+              und richtet unseren Blick in die Weite. Sie glaubt, dass der Regen
+              der Vorbote des Regenbogens ist.
+            </p>
+            <p>
+              Humor ist für das Herz wie Atem für die Lunge — eine erfrischende
+              Kraftquelle mittendrin. Psychohygiene, Selbstfürsorge und Lebendigkeit
+              zugleich, auch oder gerade in schweren Zeiten.
+              <strong style="color:var(--color-text);">Je grösser die Probleme, desto wichtiger ist Humor.</strong>
+            </p>
+
+            <a class="btn-primary" href="https://www.fmg-bern.ch/aktuell/Frauen-Zmorge%202026.pdf" target="_blank" rel="noopener">
+              Mehr erfahren <span class="arrow">→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         About
+         ========================================================= -->
+    <section id="about" class="block">
+      <div class="container">
+        <div class="about-grid">
+          <div class="reveal">
+            <span class="section-eyebrow">Wer wir sind</span>
+            <h2>Bunt zusammengewürfelt — innerlich verbunden.</h2>
+            <p class="section-lead">
+              Wir sind ganz unterschiedliche Menschen, Jung und Alt mit vielen
+              Gegensätzen und Prägungen. Doch innerlich sind wir durch den
+              Glauben an Jesus Christus verbunden. Er ist der Grund für unsere
+              Zusammenkünfte.
+            </p>
+
+            <div class="feature-list">
+              <div class="feature-item reveal reveal-delay-1">
+                <span class="icon">⚭</span>
+                <div>
+                  <h4>Mehrgenerationengemeinde</h4>
+                  <p>
+                    Wir sind eine Mehrgenerationengemeinde im Lorraine-Quartier
+                    der Stadt Bern, die im Gemeindezentrum ein breites Angebot
+                    an Anlässen für alle Altersstufen anbietet.
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-item reveal reveal-delay-2">
+                <span class="icon">✦</span>
+                <div>
+                  <h4>Wozu die FMG Bern</h4>
+                  <p>
+                    Wir wollen einander ermutigen und lernen, im Glauben neue
+                    Schritte zu wagen — und gleichzeitig unsere Mitmenschen mit
+                    Jesus bekannt machen. Du bist herzlich eingeladen, einen
+                    Anlass zu besuchen oder mit uns in Kontakt zu treten.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual reveal reveal-delay-1">
+            <div class="quote">
+              Wo zwei oder drei in meinem Namen versammelt sind,<br />
+              da bin ich mitten unter ihnen.
+              <cite>Matthäus 18,20</cite>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Veranstaltungen
+         ========================================================= -->
+    <section id="veranstaltungen" class="block">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Programm</span>
+          <h2>Veranstaltungen</h2>
+          <p class="section-lead">
+            Eine Übersicht aller regelmässigen Veranstaltungen. Die genauen
+            Termine entnimmst du dem Kalender.
+          </p>
+        </div>
+
+        <div class="events-grid">
+          <div class="reveal">
+            <div class="calendar-wrap">
+              <iframe
+                src="https://fmg.church.tools/?q=churchcal&embedded=true&title=FMG Bern Agenda&viewname=eventView&entries=20&cssurl=style.css&hideFooter#/CalView/"
+                title="FMG Bern Agenda"></iframe>
+            </div>
+            <a class="calendar-link"
+               href="https://fmg.church.tools/?q=churchcal&embedded=true&viewname=calView&title=FMG Bern Agenda&cssurl=http://127.0.0.1:5500/style.css&hideFooter#/CalView/"
+               target="_blank" rel="noopener">
+              Monatsübersicht öffnen →
+            </a>
+          </div>
+
+          <div class="events-list">
+            <article class="event-card reveal reveal-delay-1">
+              <h4>Gottesdienste</h4>
+              <p>
+                Im Gottesdienst begegnen wir anderen Gläubigen, mit denen wir uns
+                austauschen, einander ermutigen und unser Leben teilen. Wir kommen
+                auch zusammen, um Gott anzubeten und von ihm durch die Predigt
+                zu lernen. Er soll der Mittelpunkt unserer Treffen sein.
+              </p>
+              <span class="place">📍 Talweg 2, 3013 Bern</span>
+            </article>
+
+            <article class="event-card reveal reveal-delay-1">
+              <h4>Bibeltraining &amp; Gemeindegebet</h4>
+              <p>
+                Beim Bibeltraining befassen wir uns vertieft mit der Bibel.
+                Beim Gemeindegebet kommen wir zusammen, um für die Schweiz,
+                Bern, die Politik, Gemeinde- und persönliche Anliegen zu beten.
+              </p>
+              <span class="place">📍 Talweg 2, 3013 Bern</span>
+            </article>
+
+            <article class="event-card reveal reveal-delay-2">
+              <h4>Kinderprogramm</h4>
+              <p>
+                Parallel zum Morgengottesdienst findet bis zur 6. Klasse ein
+                altersgerechtes Programm statt. Die kindergerechte Einrichtung
+                ist eine Spieloase für die Kinder.
+              </p>
+            </article>
+
+            <article class="event-card reveal reveal-delay-2">
+              <h4>Jugendgruppe</h4>
+              <p>
+                Regelmässig treffen sich Jugendliche ab 15 Jahren meist am
+                Talweg 2 in Bern — oder bei Spezialanlässen auswärts. Die
+                Termine sind jeweils online sichtbar.
+              </p>
+            </article>
+
+            <article class="event-card reveal reveal-delay-3">
+              <h4>Seniorenanlässe</h4>
+              <p>
+                Ü60 oder Senioren treffen sich monatlich für Gemeinschaft,
+                Ermutigung und Austausch. Jeder Senior ist herzlich eingeladen,
+                in die FMG Bern zu kommen.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Predigten
+         ========================================================= -->
+    <section id="predigten" class="block">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Predigten</span>
+          <h2>Lass dich ermutigen und herausfordern.</h2>
+          <p class="section-lead">
+            Eine Auswahl unserer aktuellen Predigten — zum Hören, Nachdenken
+            und Weitergeben.
+          </p>
+        </div>
+
+        <div class="sermon-wrap reveal">
+          <iframe id="ifpredigten"
+                  src="https://www.fmg-bern.ch/mp3/Sermons/sermons.html"
+                  title="Predigten der FMG Bern"
+                  scrolling="yes"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Team
+         ========================================================= -->
+    <section id="team" class="block">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Team</span>
+          <h2>Ansprechpersonen</h2>
+          <p class="section-lead">
+            Unsere Gemeinde wird durch viele Ehrenamtliche getragen.
+            Für pastorale Fragen stehen unsere drei Pastoren zur Verfügung.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card reveal reveal-delay-1">
+            <div class="avatar">
+              <img src="https://www.fmg-bern.ch/img/robert-500x500.jpg" alt="Robert Gautschi" />
+            </div>
+            <h4>Robert Gautschi</h4>
+            <div class="role">Pastor</div>
+          </article>
+
+          <article class="team-card reveal reveal-delay-2">
+            <div class="avatar">
+              <img src="https://www.fmg-bern.ch/img/thomas-500x500.jpg" alt="Thomas Knupp" />
+            </div>
+            <h4>Thomas Knupp</h4>
+            <div class="role">Pastor</div>
+          </article>
+
+          <article class="team-card reveal reveal-delay-3">
+            <div class="avatar">
+              <img src="https://www.fmg-bern.ch/img/Alex500x500.jpg" alt="Alexander Kneubühl" />
+            </div>
+            <h4>Alexander Kneubühl</h4>
+            <div class="role">Pastor</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         Contact
+         ========================================================= -->
+    <section id="contact" class="block">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Kontakt</span>
+          <h2>So erreichst du uns.</h2>
+          <p class="section-lead">
+            Gerne bearbeiten wir dein Anliegen so rasch als möglich und treten
+            allenfalls direkt mit dir in Verbindung.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-card reveal">
+            <h3>FMG Bern</h3>
+
+            <div class="info-row">
+              <span class="ico">📍</span>
+              <div>
+                <strong>Adresse</strong>
+                <div class="value">Talweg 2<br />3013 Bern</div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="ico">💳</span>
+              <div>
+                <strong>Bankverbindung</strong>
+                <div class="value">
+                  Postfinance<br />
+                  CH79 0900 0000 3003 6116 4
+                </div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="ico">📄</span>
+              <div>
+                <strong>Datenschutz</strong>
+                <div class="value">
+                  <a href="https://fmg.church.tools/?q=public/filedownload&id=476&filename=851a98b7672dd7ec783f0eec30b9737435709449fe45a613a8f288508d899bf3"
+                     target="_blank" rel="noopener"
+                     style="color:var(--color-accent);border-bottom:1px solid var(--color-accent);padding-bottom:1px;">
+                    Datenschutzerklärung lesen
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-wrap reveal reveal-delay-1">
+            <iframe
+              src="https://maps.google.com/maps?q=talweg%202%20bern&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              title="Standort FMG Bern"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="form-card reveal">
+          <h3>Nachricht senden</h3>
+          <form action="" method="post" class="contactForm">
+            <div class="form-row two">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Ihr Name" required minlength="4" />
+              </div>
+              <div class="form-group">
+                <label for="email">E-Mail</label>
+                <input type="email" id="email" name="email" placeholder="ihre@email.ch" required />
+              </div>
+            </div>
+            <div class="form-row" style="margin-top:20px;">
+              <div class="form-group">
+                <label for="subject">Betreff</label>
+                <input type="text" id="subject" name="subject" placeholder="Worum geht es?" required minlength="4" />
+              </div>
+              <div class="form-group">
+                <label for="message">Nachricht</label>
+                <textarea id="message" name="message" rows="5" placeholder="Schreiben Sie uns…" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">
+              Nachricht senden <span class="arrow">→</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       Footer
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>FMG Bern</h4>
+          <p style="color:rgba(255,255,255,0.6);max-width:340px;">
+            Tauwäg-Chiuche — eine Mehrgenerationengemeinde im Lorraine-Quartier
+            der Stadt Bern.
+          </p>
+        </div>
+
+        <div>
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#aktuell">Aktuell</a></li>
+            <li><a href="#about">Wer wir sind</a></li>
+            <li><a href="#veranstaltungen">Programm</a></li>
+            <li><a href="#predigten">Predigten</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Verbindung</h5>
+          <ul>
+            <li><a href="https://fmg.church.tools/" target="_blank" rel="noopener">Church Tools ↗</a></li>
+            <li>Talweg 2, 3013 Bern</li>
+            <li>Postfinance — CH79 0900 0000 3003 6116 4</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>© <span id="year"></span> FMG Bern — Tauwäg-Chiuche</span>
+        <a href="https://fmg.church.tools/?q=public/filedownload&id=476&filename=851a98b7672dd7ec783f0eec30b9737435709449fe45a613a8f288508d899bf3"
+           target="_blank" rel="noopener">
+          Datenschutzerklärung
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#hero" class="back-to-top" id="backToTop" aria-label="Nach oben">↑</a>
+
+  <!-- =========================================================
+       Scripts
+       ========================================================= -->
+  <script>
+    // Sticky header on scroll
+    const header = document.getElementById('siteHeader');
+    const backToTop = document.getElementById('backToTop');
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 24);
+      backToTop.classList.toggle('visible', y > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.addEventListener('click', e => {
+      if (e.target.tagName === 'A') navMenu.classList.remove('open');
+    });
+
+    // Active link on scroll
+    const links = navMenu.querySelectorAll('a[href^="#"]');
+    const sections = [...links]
+      .map(a => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    const linkBySection = new Map(sections.map((s, i) => [s.id, links[i]]));
+    const setActive = (id) => {
+      links.forEach(l => l.classList.remove('active'));
+      const link = linkBySection.get(id);
+      if (link) link.classList.add('active');
+    };
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(s => navObserver.observe(s));
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          revealObserver.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Predigten-iframe cache-bust (wie Original)
+    const ifp = document.getElementById('ifpredigten');
+    if (ifp) {
+      ifp.src = 'https://www.fmg-bern.ch/mp3/Sermons/sermons.html?rand=' + Math.round(Math.random() * 10000000);
+    }
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
